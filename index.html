@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>TechHive - Інтернет-магазин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="network-status" class="network-status hide"></div>
+    <!-- Header -->
+    <header class="header-top">
+        <div class="container-fluid">
+            <div class="top-bar">
+                <div class="logo-section">
+                    <h1 class="logo">TechHive</h1>
+                </div>
+                <div class="header-actions">
+                    <a href="#" id="theme-toggle" class="action-link" title="Тема">Тема</a>
+                    <a href="#" id="wishlist-link" class="action-link">Бажання (<span id="wishlist-count">0</span>)</a>
+                    <a href="#cart" class="action-link">Кошик (<span id="cart-count">0</span>)</a>
+                    <a href="#" id="login-link" class="action-link">Вхід</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero carousel -->
+    <section id="hero-carousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://source.unsplash.com/1200x400/?technology,gadgets" class="d-block w-100" alt="Gadgets">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Новітні гаджети</h5>
+                    <p>Обирай краще з TechHive</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://source.unsplash.com/1200x400/?gaming,console" class="d-block w-100" alt="Gaming">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Ігрові пристрої</h5>
+                    <p>Максимум продуктивності</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://source.unsplash.com/1200x400/?smartphone,phone" class="d-block w-100" alt="Smartphones">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Смартфони</h5>
+                    <p>Стиль та швидкість в одному</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#hero-carousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Попередній</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#hero-carousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Наступний</span>
+        </button>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-nav">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Головна</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="orders-link">Замовлення</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакти</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Bar -->
+    <nav class="navbar navbar-light bg-light border-bottom">
+        <div class="container-fluid">
+            <div class="search-container">
+                <div class="input-group">
+                    <input type="text" class="form-control search-input" id="search" placeholder="Пошук товарів..." list="search-suggestions">
+                    <button class="btn btn-outline-secondary" id="voice-search" title="Голосовий пошук"><i class="fas fa-microphone"></i></button>
+                </div>
+                <datalist id="search-suggestions"></datalist>
+                <button class="btn btn-search">Пошук</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Daily Deal -->
+    <section id="daily-deal" class="daily-deal py-4 text-center bg-dark text-white">
+        <h2>Спеціальна пропозиція</h2>
+        <div id="deal-countdown" class="mb-2"></div>
+        <div id="deal-content" class="d-flex justify-content-center align-items-center"></div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container-fluid py-4">
+        <div class="container">
+            <!-- Recently Viewed -->
+            <div id="recently-viewed" class="recently-viewed mb-4"></div>
+            <!-- Filters Section -->
+            <div id="active-filters" class="mb-3"></div>
+            <div class="filters-section mb-4 p-3 bg-white rounded shadow-sm">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-2">
+                        <label class="form-label">Категорія</label>
+                        <select class="form-select" id="category-filter">
+                            <option value="">Усі категорії</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Сортування</label>
+                        <select class="form-select" id="sort-filter">
+                            <option value="">За замовчуванням</option>
+                            <option value="price-asc">Ціна (зростання)</option>
+                            <option value="price-desc">Ціна (спадання)</option>
+                            <option value="rating-desc">Рейтинг</option>
+                            <option value="name-asc">Назва (А-Я)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Рейтинг ≥</label>
+                        <select class="form-select" id="rating-filter">
+                            <option value="0">Усі</option>
+                            <option value="1">1 ★</option>
+                            <option value="2">2 ★</option>
+                            <option value="3">3 ★</option>
+                            <option value="4">4 ★</option>
+                            <option value="5">5 ★</option>
+                        </select>
+                    </div>
+                    <div class="col-md-1 d-flex align-items-center">
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" id="discount-filter">
+                            <label class="form-check-label" for="discount-filter">Зі знижкою</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Мін ціна</label>
+                        <input type="number" class="form-control" id="price-min" placeholder="0" min="0">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Макс ціна</label>
+                        <input type="number" class="form-control" id="price-max" placeholder="100000" min="0">
+                    </div>
+                    <div class="col-md-2 d-flex gap-2">
+                        <button id="reset-filters" class="btn btn-outline-secondary w-100">Скинути</button>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" id="infinite-scroll-checkbox">
+                            <label class="form-check-label" for="infinite-scroll-checkbox">Автозавантаження</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Header -->
+            <div class="products-header mb-3">
+                <h2>Товари</h2>
+                <div class="d-flex flex-wrap align-items-center justify-content-between">
+                    <p class="text-muted mb-0" id="products-count">Знайдено: 0 товарів</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="mb-0">Показувати:</label>
+                        <select id="items-per-page" class="form-select form-select-sm" style="width: auto;">
+                            <option value="12">12</option>
+                            <option value="24">24</option>
+                            <option value="48">48</option>
+                            <option value="96">96</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <section id="products" class="products-grid row g-3 mb-4"></section>
+
+            <!-- Pagination -->
+            <nav id="pagination" class="mt-4"></nav>
+
+            <!-- Cart Section (Hidden by default) -->
+            <section id="cart" class="cart-section card p-4 d-none mt-5">
+                <h3 class="mb-4">Ваш кошик</h3>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <ul id="cart-items" class="list-group mb-3"></ul>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="cart-summary bg-light p-3 rounded">
+                            <h5>Підсумок</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Сума:</span> <strong id="cart-total">0</strong> грн
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Доставка:</span> <strong id="cart-shipping">0</strong> грн
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Податок:</span> <strong id="cart-tax">0</strong> грн
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold mb-3" style="font-size: 1.2rem;">
+                                <span>Разом:</span> <span id="cart-final">0</span> грн
+                            </div>
+                            <button id="checkout-btn" class="btn btn-success w-100 mb-2">
+                                Оформити замовлення
+                            </button>
+                            <button id="clear-cart" class="btn btn-outline-danger w-100">
+                                Очистити кошик
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <h5>Про компанію</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">Про нас</a></li>
+                        <li><a href="#" class="text-white-50">Контакти</a></li>
+                        <li><a href="#" class="text-white-50">Вакансії</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Допомога</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">Доставка</a></li>
+                        <li><a href="#" class="text-white-50">Повернення</a></li>
+                        <li><a href="#" class="text-white-50">Гарантія</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Сервіси</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">Бонусний рахунок</a></li>
+                        <li><a href="#" class="text-white-50">Подарункові сертифікати</a></li>
+                        <li><a href="#" class="text-white-50">Кредит</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Соціальні мережі</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center text-white-50">
+                <p>&copy; 2001-2026 Інтернет-магазин "TechHive" - Щоразу що треба™</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-name"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div id="modal-image-container"></div>
+                        </div>
+                        <div class="col-md-7">
+                            <div id="modal-category" class="badge bg-info mb-2"></div>
+                            <div id="modal-rating" class="mb-2"></div>
+                            <p id="modal-desc"></p>
+                            <div class="d-flex gap-2 mb-2">
+                                <button id="modal-share" class="btn btn-outline-secondary btn-sm">🔗 Копіювати посилання</button>
+                                <button id="modal-share-fb" class="btn btn-outline-primary btn-sm" title="Поділитися на Facebook"><i class="fab fa-facebook"></i></button>
+                                <button id="modal-share-tw" class="btn btn-outline-info btn-sm" title="Поділитися в Twitter"><i class="fab fa-twitter"></i></button>
+                            </div>
+                            <div class="price-section mb-3">
+                                <h4 id="modal-price" class="text-danger"></h4>
+                            </div>
+                            <div id="modal-stock" class="mb-3"></div>
+                            <button id="modal-add" class="btn btn-primary btn-lg w-100 mb-2">
+                                Додати в кошик
+                            </button>
+                            <button id="modal-wishlist" class="btn btn-outline-danger w-100">
+                                Додати в бажання
+                            </button>
+                        </div>
+                    </div>
+                    <hr>
+                    <div id="modal-reviews" class="reviews">
+                        <h5>Відгуки</h5>
+                        <div id="reviews-list" class="mb-3"></div>
+                        <div id="review-form-container" class="review-form">
+                            <h6>Залишити відгук</h6>
+                            <textarea id="review-text" class="form-control mb-2" placeholder="Напишіть свій відгук..." rows="3"></textarea>
+                            <button id="review-submit" class="btn btn-sm btn-primary">Надіслати</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Вхід</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="login-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Ім'я користувача</label>
+                            <input type="text" id="username" class="form-control" placeholder="Введіть ім'я" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Пароль</label>
+                            <input type="password" id="password" class="form-control" placeholder="Введіть пароль" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Скасувати</button>
+                        <button type="submit" class="btn btn-primary">Увійти</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Оформлення замовлення</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="checkout-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Ім'я</label>
+                            <input type="text" id="cust-name" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="cust-email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Адреса доставки</label>
+                            <input type="text" id="cust-address" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Скасувати</button>
+                        <button type="submit" class="btn btn-success">Підтвердити замовлення</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div id="orders-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Мої замовлення</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="orders-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlist-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Мій список бажань</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="wishlist-list" class="row g-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification hide"></div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top hide"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js').catch(err => console.log('SW error', err));
+      }
+    </script>
+</body>
+</html>
